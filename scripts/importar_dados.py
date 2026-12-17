@@ -12,11 +12,12 @@ cursor = conn.cursor()
 
 
 # Cria tabela de rotas
-rotas = df[["origem", "destino"]].drop_duplicates() # Dropa duplicados para gerar rotas únicas
+rotas = df[["origem", "destino"]].drop_duplicates()
 for _, linha in rotas.iterrows():
+    descricao = f"{linha['origem']} -> {linha['destino']}"
     cursor.execute(
-        "INSERT OR IGNORE INTO rotas (origem, destino) VALUES (?, ?)", # Previne SQL injection e evita duplicatas
-        (linha["origem"], linha["destino"]),
+        "INSERT OR IGNORE INTO rotas (origem, destino, descricao) VALUES (?, ?, ?)",
+        (linha["origem"], linha["destino"], descricao),
     )
 conn.commit()
 
@@ -48,3 +49,33 @@ for _, linha in df.iterrows():
     )
 conn.commit()
 conn.close()
+
+
+
+""" Criação de Tabelas, as tabelas foram criadas originalmente no software DBeaver,
+porém para fins do projeto decidi anexar o código usado aqui.
+
+CREATE TABLE rotas (
+	rota_id INTEGER PRIMARY KEY AUTOINCREMENT,
+	origem TEXT NOT NULL,
+	destino TEXT NOT NULL,
+	descricao TEXT
+);
+
+CREATE TABLE voos (
+	voo_id INTEGER PRIMARY KEY AUTOINCREMENT,
+	rota_id INTEGER NOT NULL,
+	numero_voo TEXT NOT NULL,
+	companhia TEXT NOT NULL,
+	data_voo TEXT,
+	FOREIGN KEY (rota_id) REFERENCES rotas(rota_id)
+);
+
+CREATE TABLE precos (
+	preco_id INTEGER PRIMARY KEY AUTOINCREMENT,
+	voo_id INTEGER NOT NULL,
+	preco REAL NOT NULL,
+	data_coleta TEXT,
+	FOREIGN KEY (voo_id) REFERENCES voos(voo_id)
+);
+"""
