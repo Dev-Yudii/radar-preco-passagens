@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificar um preço</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+        select, input, button { padding: 8px 12px; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <p><a href="/">⏎ Voltar para as rotas</a></p>
+    <h1>🕵️ Verificar um preço</h1>
+    <p>Viu um preço em outro lugar? <br>Digite abaixo e compare seu preço <strong>com esta rota</strong>.</p>
+
+    {% if erro %}
+    <div style="background: #f8d7da; border: 1px solid #f1aeb5; padding: 12px 16px; border-radius: 8px; margin: 16px 0;">
+        ⚠️ {{ erro }}
+    </div>
+    {% endif %}
+
+    <form action="/verificar" method="get">
+        <p><label>Rota:
+            <select name="rota_id" required>
+                <option value="">Selecione uma rota</option>
+                {% for rota in rotas %}
+                <option value="{{ rota.rota_id }}">{{ rota.descricao }}</option>
+                {% endfor %}
+            </select>
+        </label></p>
+        <p><label>Preço que você viu (R$):
+            <input type="number" name="preco" step="0.01" min="0" placeholder="ex: 650,00" required>
+        </label>
+        <button type="submit">Verificar</button></p>
+    </form>
+
+    {% if resultado %}
+    <div style="background: {{ resultado.cor }}; border: 1px solid rgba(0,0,0,0.15); padding: 16px; border-radius: 8px; margin: 16px 0;">
+        {{ resultado.emoji }} <strong>{{ resultado.classificacao }}</strong> — R$ {{ "%.2f"|format(resultado.preco) }}
+        <p style="margin-bottom: 0;">
+            Na rota ({{ resultado.descricao }}): <br>
+            🟢 Ótimo = abaixo de R$ {{ "%.2f"|format(resultado.p25) }} <br>
+            🟡 Bom = entre R$ {{ "%.2f"|format(resultado.p25) }} e R$ {{ "%.2f"|format(resultado.p50) }} <br>
+            🔴 Acima da média = acima de R$ {{ "%.2f"|format(resultado.p50) }} <br>
+        </p>
+    </div>
+    {% endif %}
+</body>
+</html>
