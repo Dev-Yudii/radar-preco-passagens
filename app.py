@@ -8,6 +8,17 @@ def get_conn():
     conn.row_factory = sqlite3.Row
     return conn
 
+def classificar(preco, p25, p50):
+    if preco < p25:
+        return 'Ótimo preço'
+    elif preco < p50:
+        return 'Bom preço'
+    else:
+        return 'Preço acima da média'
+
+
+emoji = {'Ótimo preço': '🟢', 'Bom preço': '🟡', 'Preço acima da média': '🔴'}
+
 app = Flask(__name__)
 
 @app.route('/')
@@ -25,7 +36,7 @@ def rota():
     rota_id = int(request.args.get('rota_id'))
     
     sql = """
-        SELECT p.data_coleta, v.companhia, v.numero_voo, p.preco
+        SELECT p.data_coleta, v.companhia, v.numero_voo, p.preco, p.preco_id, p.percentil25_rota, p.percentil50_rota
         FROM precos p
         JOIN voos v ON p.voo_id = v.voo_id
         WHERE v.rota_id = ?
@@ -40,7 +51,29 @@ def rota():
     descricao = cursor.fetchone()['descricao']
     conn.close()
 
-    return render_template('resultado.html', precos=precos, descricao=descricao)
+    data_referencia = precos[0]["data_coleta"]
+
+    melhor = None
+    for p in precos:
+        if p["data_coleta"] != data_referencia:
+            break
+        if melhor is None or p["preco"] < melhor["preco"]:
+            melhor = p
+
+    tabela = []
+    for p in precos:
+        cls = classificar(p["preco"], p["percentil25_rota"], p["percentil50_rota"])
+        tabela.append({
+            "data": p["data_coleta"],
+            "companhia": p["companhia"],
+            "voo": p["numero_voo"],
+            "preco": p["preco"],
+            "classificacao": cls,
+            "emoji": emoji[cls],
+            "preco_id": p["preco_id"],
+        })
+    
+    return render_template('resultado.html', descricao=descricao, melhor=melhor, tabela=tabela)
 
 if __name__ == '__main__':
     app.run(debug=True)

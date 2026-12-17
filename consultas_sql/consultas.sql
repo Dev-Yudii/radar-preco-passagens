@@ -46,9 +46,9 @@ SELECT r.descricao AS rota,
     p.preco,
     ROUND(p.media_rota, 2) AS media,
     CASE 
-        WHEN p.preco < p.percentil25_rota THEN 'BOM PREÇO'
-        WHEN p.preco < p.percentil50_rota THEN 'NORMAL'
-        ELSE 'CARO'
+        WHEN p.preco < p.percentil25_rota THEN 'Ótimo Preço'
+        WHEN p.preco < p.percentil50_rota THEN 'Bom preço'
+        ELSE 'Preço acima da média'
     END AS classificacao
 FROM precos p
 JOIN voos v ON p.voo_id = v.voo_id

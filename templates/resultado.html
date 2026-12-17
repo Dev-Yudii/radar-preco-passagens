@@ -6,22 +6,32 @@
     <title>Histórico de Preços</title>
     <style>
         thead th { position: sticky; top: 0; background-color: #fff; }
+        html { scroll-behavior: smooth; }
+        #melhor { scroll-margin-top: 40px; }
+        #melhor:target { background: #cfe2ff; font-weight: bold; }
     </style>
 </head>
 <body>
+    <p><a href="/">⏎ Escolher outra rota</a></p>
     <h1>Histórico de Preços da Rota {{ descricao }}</h1>
+    <div style="background: #e9ecef; border: 1px solid #dee2e6; padding: 12px 16px; border-radius: 8px; margin: 16px 0;">
+        🏷️ <strong>Menor preço em {{ melhor.data_coleta }}:</strong>
+        R$ {{ "%.2f"|format(melhor.preco) }} ({{ melhor.companhia }} · {{ melhor.numero_voo }}).
+        <a href="#melhor">Ver na tabela</a>
+    </div>
     <div style="max-height: 390px; overflow-y: auto; width: fit-content;">
         <table border="1">
             <thead>
-                <tr><th>Data</th><th>Companhia</th><th>Número do Voo</th><th>Preço (R$)</th></tr>
+                <tr><th>Data</th><th>Companhia</th><th>Número do Voo</th><th>Preço (R$)</th><th>Classificação</th></tr>
             </thead>
             <tbody>
-                {% for p in precos %}
-                    <tr>
-                        <td>{{ p.data_coleta }}</td>
-                        <td>{{ p.companhia }}</td>
-                        <td>{{ p.numero_voo }}</td>
-                        <td>{{ "%.2f" | format(p.preco) }}</td>
+                {% for linha in tabela %}
+                    <tr {% if linha.preco_id == melhor.preco_id %}id="melhor"{% endif %}>
+                        <td>{{ linha.data }}</td>
+                        <td>{{ linha.companhia }}</td>
+                        <td>{{ linha.voo }}</td>
+                        <td>{{ "%.2f" | format(linha.preco) }}</td>
+                        <td>{{ linha.emoji }} {{ linha.classificacao }}</td>
                     </tr>
                 {% endfor %}
             </tbody>
