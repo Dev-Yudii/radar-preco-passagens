@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Radar de Preços</title>
 </head>
 <body>
+    <h1>Radar de Preços</h1>
     <form action="/rota" method="get">
         <select name="rota_id">
             <option value="">Selecione uma rota</option>
@@ -13,7 +14,7 @@
                 <option value="{{ rota.rota_id }}">{{ rota.descricao }}</option>
             {% endfor %}
         </select>
-        <button type="submit">Submit</button>
+        <button type="submit">Ver histórico</button>
     </form>
 </body>
 </html>
