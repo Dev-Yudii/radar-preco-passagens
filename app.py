@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
 import sqlite3
 from pathlib import Path
 
@@ -33,6 +33,11 @@ def home():
 
 @app.route('/rota')
 def rota():
+    try:
+        rota_id = int(request.args.get('rota_id'))
+    except (TypeError, ValueError):
+        return redirect('/')
+
     rota_id = int(request.args.get('rota_id'))
     
     sql = """
@@ -47,6 +52,8 @@ def rota():
     cursor = conn.cursor()
     cursor.execute(sql, (rota_id,))
     precos = cursor.fetchall()
+    if not precos:
+        return redirect('/')
     cursor.execute("SELECT descricao FROM rotas WHERE rota_id = ?", (rota_id,))
     descricao = cursor.fetchone()['descricao']
     conn.close()

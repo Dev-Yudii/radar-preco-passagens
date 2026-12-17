@@ -8,7 +8,7 @@
 <body>
     <h1>Radar de Preços</h1>
     <form action="/rota" method="get">
-        <select name="rota_id">
+        <select name="rota_id" required>
             <option value="">Selecione uma rota</option>
             {% for rota in rotas %}
                 <option value="{{ rota.rota_id }}">{{ rota.descricao }}</option>
