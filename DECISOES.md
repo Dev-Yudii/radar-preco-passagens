@@ -1,0 +1,5 @@
+# Considerações Finais.
+
+Para este projeto decidi focar no que foi pedido, uma tela que é capaz de analisar um histórico de preço de passagens, e classificar de acordo com as minhas regras se aquele preço é bom ou não. Com a regra definida consegui classificar um preço como Ótimo, bom ou acima da média. 
+A prioridade do produto não foi uma interface bonita, e sim funcional, acredito ter conseguido isso apesar de ter algumas implementações que gostaria de ter feito e não tive tempo, além disso também gostaria sim de ter refinado melhor a interface final para o usuário.
+Durante o desafio tive problemas com a IA da Clari, enquanto ela funcionava as vezes não entendia minhas perguntas, mas após algumas reformulações ela sempre conseguia me guiar. Porém ontem o dia inteiro quase, e hoje pela manhã não consegui acesso a ela, que se dizia estar indisponível. Por isso durante vários momentos tive de recorrer a pesquisas na internet, em grande parte nas consultas de SQL e também para montar o front. 
